@@ -238,6 +238,7 @@
 <h3 id="fbt">💬 Maklum balas</h3><p class="note">Terima kasih kerana membantu kami menambah baik laman ini! Jangan tulis nama penuh atau maklumat peribadi murid.</p>
 <form id="fbf" autocomplete="off">
 <label class="fbl">Anda ialah</label><div class="fr" id="fwho"><label><input type="radio" name="role" value="Murid" checked> 🧒 Murid</label><label><input type="radio" name="role" value="Ibu bapa/Penjaga"> 👪 Ibu bapa</label><label><input type="radio" name="role" value="Guru"> 👩‍🏫 Guru</label></div>
+<label class="fbl" for="fsub">Mata pelajaran</label><select name="subjek" id="fsub"><option value="">Pilih mata pelajaran</option><option>Umum / Portal OBOR</option><option>Bahasa Melayu</option><option>English</option><option>Sains</option><option>Sejarah</option><option>Pendidikan Islam</option></select>
 <label class="fbl" for="fyr">Tahun (pilihan)</label><select name="year" id="fyr"><option value="">-</option><option>Tahun 1</option><option>Tahun 2</option><option>Tahun 3</option><option>Tahun 4</option><option>Tahun 5</option><option>Tahun 6</option></select>
 <label class="fbl">Nilaian anda</label><div class="stars" id="fst" role="radiogroup" aria-label="Nilaian"><button type="button" data-r="1">⭐</button><button type="button" data-r="2">⭐</button><button type="button" data-r="3">⭐</button><button type="button" data-r="4">⭐</button><button type="button" data-r="5">⭐</button></div>
 <label class="fbl" for="flike">Apa yang anda suka?</label><textarea id="flike" name="suka" rows="2" maxlength="600"></textarea>
@@ -321,16 +322,17 @@
     window.addEventListener('hashchange', function () { if (location.hash === '#maklum-balas') open_(); });
     function data() {
       var f = $('fbf');
-      return { peranan: (f.querySelector('input[name=role]:checked') || {}).value || '-', tahun: $('fyr').value || '-', nilaian: fbR ? fbR + '/5' : '-', suka: $('flike').value.trim(), cadangan: $('fidea').value.trim(), emel_balas: $('fmail').value.trim() || '-' };
+      return { peranan: (f.querySelector('input[name=role]:checked') || {}).value || '-', mata_pelajaran: $('fsub').value || '-', tahun: $('fyr').value || '-', nilaian: fbR ? fbR + '/5' : '-', suka: $('flike').value.trim(), cadangan: $('fidea').value.trim(), emel_balas: $('fmail').value.trim() || '-' };
     }
     $('fbf').onsubmit = async function (ev) {
       ev.preventDefault();
       var m = $('fmsg'), d = data();
       if (!d.suka && !d.cadangan && !fbR) { m.textContent = 'Sila tulis sesuatu atau beri bintang dahulu. 🙂'; return; }
+      if (!$('fsub').value) { m.textContent = 'Sila pilih mata pelajaran dahulu. 🙂'; $('fsub').focus(); return; }
       if ($('fhp').value) return;
       $('fsend').disabled = true; m.textContent = 'Menghantar... ⏳';
       try {
-        var r = await fetch('https://formsubmit.co/ajax/' + FB_TO, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(Object.assign({ _subject: 'Maklum balas: OBOR (Laman Pembelajaran Kendiri SK Langkawi)', _template: 'table' }, d)) });
+        var r = await fetch('https://formsubmit.co/ajax/' + FB_TO, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(Object.assign({ _subject: 'Maklum balas OBOR: ' + (d.mata_pelajaran === '-' ? 'Umum' : d.mata_pelajaran), _template: 'table' }, d)) });
         var j = await r.json().catch(function () { return {}; });
         if (!r.ok || j.success === 'false' || j.success === false) throw new Error(j.message || ('HTTP ' + r.status));
         m.textContent = 'Terima kasih! Maklum balas anda sudah dihantar. 🎉';

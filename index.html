@@ -131,6 +131,25 @@
   .card .desc{font-weight:500}
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
 
+
+  /* ===== Maklum balas ===== */
+  .fbtn-wrap{display:flex;justify-content:center;margin:22px 0 4px}
+  .fbtn{font:inherit;font-weight:700;font-size:1.05rem;background:#ffd400;color:#14257a;border:4px solid #fff;border-radius:999px;padding:12px 26px;cursor:pointer;box-shadow:5px 5px 0 #0a1450;transition:transform .12s}
+  .fbtn:hover{transform:translateY(-2px)}.fbtn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 #0a1450}
+  #fbm{position:fixed;inset:0;z-index:190;background:rgba(10,20,80,.55);display:flex;align-items:center;justify-content:center;padding:12px}
+  #fbm[hidden]{display:none}
+  #fbm .sb2{position:relative;background:#fff;color:#1f1b3a;border:4px solid #14257a;border-radius:22px;padding:18px;width:100%;max-width:560px;max-height:90vh;overflow:auto;box-shadow:8px 8px 0 #0a1450}
+  #fbm .px2{position:absolute;right:10px;top:10px;border:3px solid #14257a;background:#ff3d71;color:#fff;border-radius:50%;width:34px;height:34px;font-weight:800;cursor:pointer}
+  #fbm h3{color:#14257a;margin:0 0 4px;font-size:1.3rem}
+  #fbm .note{margin:0 0 10px;font-size:.95rem;line-height:1.4}
+  #fbm .fbl{display:block;font-weight:700;margin:10px 0 4px;font-size:.92rem}
+  #fbm .fr{display:flex;flex-wrap:wrap;gap:6px 14px;font-weight:600}
+  #fbm textarea,#fbm input[type=email],#fbm select{width:100%;font:inherit;padding:8px 10px;border:3px solid #14257a;border-radius:14px;background:#fffdf2;box-sizing:border-box}
+  #fbm textarea{min-height:0}
+  #fbm .stars{display:flex;gap:4px}#fbm .stars button{font-size:1.9rem;border:0;background:none;cursor:pointer;filter:grayscale(1) opacity(.35);transition:transform .1s;padding:2px}#fbm .stars button.on{filter:none}#fbm .stars button:active{transform:scale(1.25)}
+  #fbm .fb{font-weight:700;margin-top:8px;min-height:1.4em}
+  #fbm .send{font:inherit;font-weight:700;background:#14257a;color:#ffd400;border:3px solid #14257a;border-radius:14px;padding:10px 20px;cursor:pointer;margin-top:6px}
+  #fbm .send[disabled]{opacity:.55;cursor:wait}
 </style>
 </head>
 <body>
@@ -201,6 +220,8 @@
     </a>
   </main>
 
+  <div class="fbtn-wrap"><button class="fbtn" id="fbb" type="button">💬 Maklum Balas</button></div>
+
   <div class="tip" id="install-tip" hidden>
     📲 Pasang laman ini di telefon supaya semua subjek ada dalam satu ikon.
     <br><button id="install-btn" type="button">Pasang Aplikasi</button>
@@ -211,6 +232,20 @@
 
   <footer>Panitia SK Langkawi</footer>
 </div>
+
+
+<div id="fbm" hidden role="dialog" aria-modal="true" aria-labelledby="fbt"><div class="sb2"><button class="px2" id="fbx" type="button" aria-label="Tutup">✕</button>
+<h3 id="fbt">💬 Maklum balas</h3><p class="note">Terima kasih kerana membantu kami menambah baik laman ini! Jangan tulis nama penuh atau maklumat peribadi murid.</p>
+<form id="fbf" autocomplete="off">
+<label class="fbl">Anda ialah</label><div class="fr" id="fwho"><label><input type="radio" name="role" value="Murid" checked> 🧒 Murid</label><label><input type="radio" name="role" value="Ibu bapa/Penjaga"> 👪 Ibu bapa</label><label><input type="radio" name="role" value="Guru"> 👩‍🏫 Guru</label></div>
+<label class="fbl" for="fyr">Tahun (pilihan)</label><select name="year" id="fyr"><option value="">-</option><option>Tahun 1</option><option>Tahun 2</option><option>Tahun 3</option><option>Tahun 4</option><option>Tahun 5</option><option>Tahun 6</option></select>
+<label class="fbl">Nilaian anda</label><div class="stars" id="fst" role="radiogroup" aria-label="Nilaian"><button type="button" data-r="1">⭐</button><button type="button" data-r="2">⭐</button><button type="button" data-r="3">⭐</button><button type="button" data-r="4">⭐</button><button type="button" data-r="5">⭐</button></div>
+<label class="fbl" for="flike">Apa yang anda suka?</label><textarea id="flike" name="suka" rows="2" maxlength="600"></textarea>
+<label class="fbl" for="fidea">Apa yang boleh ditambah baik?</label><textarea id="fidea" name="cadangan" rows="3" maxlength="800"></textarea>
+<label class="fbl" for="fmail">Emel anda (pilihan, jika mahu dihubungi)</label><input type="email" id="fmail" name="emel_balas" maxlength="120">
+<input type="text" name="_honey" id="fhp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+<div class="fb" id="fmsg" role="status"></div>
+<button class="send" type="submit" id="fsend">📨 Hantar</button></form></div></div>
 
 <script>
   // Pecah tajuk kepada huruf supaya boleh bergerak seperti ombak
@@ -268,6 +303,43 @@
     }
     function restart() { clearInterval(timer); timer = setInterval(function () { show((i + 1) % Q.length); }, 9000); }
     paint(); restart();
+  })();
+
+
+  // ===== Maklum balas (borang sama seperti laman English) =====
+  (function () {
+    var FB_TO = 'norazhanahrabion@gmail.com', fbR = 0;
+    var $ = function (id) { return document.getElementById(id); };
+    function stars() { document.querySelectorAll('#fst button').forEach(function (b) { b.classList.toggle('on', +b.dataset.r <= fbR); }); }
+    document.querySelectorAll('#fst button').forEach(function (b) { b.onclick = function () { fbR = +b.dataset.r; stars(); }; });
+    function open_() { $('fbm').hidden = false; }
+    $('fbb').onclick = open_;
+    $('fbx').onclick = function () { $('fbm').hidden = true; };
+    $('fbm').onclick = function (e) { if (e.target.id === 'fbm') $('fbm').hidden = true; };
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') $('fbm').hidden = true; });
+    if (location.hash === '#maklum-balas') open_();
+    window.addEventListener('hashchange', function () { if (location.hash === '#maklum-balas') open_(); });
+    function data() {
+      var f = $('fbf');
+      return { peranan: (f.querySelector('input[name=role]:checked') || {}).value || '-', tahun: $('fyr').value || '-', nilaian: fbR ? fbR + '/5' : '-', suka: $('flike').value.trim(), cadangan: $('fidea').value.trim(), emel_balas: $('fmail').value.trim() || '-' };
+    }
+    $('fbf').onsubmit = async function (ev) {
+      ev.preventDefault();
+      var m = $('fmsg'), d = data();
+      if (!d.suka && !d.cadangan && !fbR) { m.textContent = 'Sila tulis sesuatu atau beri bintang dahulu. 🙂'; return; }
+      if ($('fhp').value) return;
+      $('fsend').disabled = true; m.textContent = 'Menghantar... ⏳';
+      try {
+        var r = await fetch('https://formsubmit.co/ajax/' + FB_TO, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(Object.assign({ _subject: 'Maklum balas: OBOR (Laman Pembelajaran Kendiri SK Langkawi)', _template: 'table' }, d)) });
+        var j = await r.json().catch(function () { return {}; });
+        if (!r.ok || j.success === 'false' || j.success === false) throw new Error(j.message || ('HTTP ' + r.status));
+        m.textContent = 'Terima kasih! Maklum balas anda sudah dihantar. 🎉';
+        $('fbf').reset(); fbR = 0; stars();
+      } catch (e) {
+        m.textContent = 'Maaf, maklum balas tidak dapat dihantar (' + String(e && e.message || e).slice(0, 140) + '). Sila cuba lagi sebentar nanti.';
+      }
+      $('fsend').disabled = false;
+    };
   })();
 
   // Pendaftaran service worker (supaya boleh dipasang sebagai app)

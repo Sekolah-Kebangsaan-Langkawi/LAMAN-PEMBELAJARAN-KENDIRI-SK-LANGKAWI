@@ -1,6 +1,6 @@
 // Service worker ringkas: simpan halaman portal supaya cepat dibuka.
 // Laman subjek (di domain lain) sentiasa dimuat terus dari internet.
-var CACHE = 'portal-skl-v6';
+var CACHE = 'portal-skl-v7';
 var FILES = ['./', 'index.html', 'manifest.webmanifest', 'logo.png', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', function (e) {

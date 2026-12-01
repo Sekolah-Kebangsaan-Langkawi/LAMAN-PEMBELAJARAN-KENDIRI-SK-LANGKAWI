@@ -95,17 +95,17 @@
 
 
   /* ===== Mutiara Kata ===== */
-  .quote{position:relative;margin:0 0 24px;background:#fff;color:#1b1464;border:4px solid #ffd400;border-radius:26px;padding:26px 22px 20px;box-shadow:6px 6px 0 #0b1450;text-align:center;overflow:hidden}
-  .quote .qmark{position:absolute;top:-6px;left:14px;font-size:5.5rem;line-height:1;color:#ffd400;font-weight:700;pointer-events:none}
-  .quote .label{display:inline-block;background:#1b1464;color:#ffd400;font-weight:700;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;padding:5px 16px;border-radius:999px;margin-bottom:12px}
-  .qbody{min-height:150px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;transition:opacity .5s ease, transform .5s ease}
+  .quote{position:relative;margin:0 auto 18px;max-width:760px;background:#fff;color:#1b1464;border:3px solid #ffd400;border-radius:22px;padding:16px 18px 12px;box-shadow:5px 5px 0 #0b1450;text-align:center;overflow:hidden}
+  .quote .qmark{position:absolute;top:-4px;left:12px;font-size:3.8rem;line-height:1;color:#ffd400;font-weight:700;pointer-events:none}
+  .quote .label{display:inline-block;background:#1b1464;color:#ffd400;font-weight:700;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;padding:4px 14px;border-radius:999px;margin-bottom:8px}
+  .qbody{min-height:120px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;transition:opacity .5s ease, transform .5s ease}
   .qbody.out{opacity:0;transform:translateY(12px)}
-  .qtext{font-size:clamp(1.15rem,3.8vw,1.6rem);font-weight:600;line-height:1.4;max-width:760px}
-  .qar{font-family:"Amiri","Noto Naskh Arabic","Traditional Arabic",serif;direction:rtl;font-size:1.35rem;color:#0062e0}
-  .qby{font-weight:700;color:#d6006f;font-size:1.05rem}
-  .qnote{font-size:.85rem;color:#4a4670;font-weight:500}
-  .dots{display:flex;justify-content:center;gap:8px;margin-top:12px}
-  .dots button{width:14px;height:14px;border-radius:50%;border:3px solid #1b1464;background:#fff;cursor:pointer;padding:0}
+  .qtext{font-size:clamp(.95rem,3.1vw,1.25rem);font-weight:600;line-height:1.4;max-width:760px}
+  .qar{font-family:"Amiri","Noto Naskh Arabic","Traditional Arabic",serif;direction:rtl;font-size:1.15rem;color:#0062e0}
+  .qby{font-weight:700;color:#d6006f;font-size:.95rem}
+  .qnote{font-size:.78rem;color:#4a4670;font-weight:500}
+  .dots{display:flex;justify-content:center;gap:7px;margin-top:8px}
+  .dots button{width:11px;height:11px;border-radius:50%;border:2.5px solid #1b1464;background:#fff;cursor:pointer;padding:0}
   .dots button[aria-current="true"]{background:#ffd400;transform:scale(1.25)}
   .dots button:focus-visible{outline:3px solid #0062e0;outline-offset:2px}
 

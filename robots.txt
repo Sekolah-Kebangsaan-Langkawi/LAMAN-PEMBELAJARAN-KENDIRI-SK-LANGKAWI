@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sekolah-kebangsaan-langkawi.github.io/LAMAN-PEMBELAJARAN-KENDIRI-SK-LANGKAWI/sitemap.xml
